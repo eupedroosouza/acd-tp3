@@ -131,7 +131,7 @@ public class MainView extends BorderPane {
         HBox musicProgressBox = new HBox(10);
         musicProgressBox.setAlignment(Pos.CENTER);
 
-        currentTimeLabel = new Label("0:00");
+        currentTimeLabel = new Label(Util.formatSeconds(0));
         currentTimeLabel.setTextFill(Color.WHITE);
         musicProgressBox.getChildren().add(currentTimeLabel);
         this.musicProgressBar = new ProgressBar(0);
@@ -150,8 +150,6 @@ public class MainView extends BorderPane {
             Duration total = Duration.millis(playingMusic.mp3().getLengthInMilliseconds());
             if (total.toMillis() > 0) {
                 double progress = Math.clamp(event.getX() / musicProgressBar.getWidth(), 0.0, 1.0);
-
-                musicProgressBar.setProgress(progress);
                 mediaPlayer.seek(total.multiply(progress));
             }
         };
@@ -159,13 +157,21 @@ public class MainView extends BorderPane {
         musicProgressBar.setOnMousePressed(seekHandler);
         musicProgressBar.setOnMouseDragged(seekHandler);
         musicProgressBox.getChildren().add(musicProgressBar);
-        timeLabel = new Label("0:00");
+        timeLabel = new Label(Util.formatSeconds(0));
         timeLabel.setTextFill(Color.WHITE);
         musicProgressBox.getChildren().add(timeLabel);
         right.getChildren().add(musicProgressBox);
 
         HBox musicActionsBox = new HBox(10);
         musicActionsBox.setAlignment(Pos.CENTER);
+        Button backBtn = new DefaultButton("", new DefaultIcon(FontAwesomeSolid.FAST_BACKWARD));
+        backBtn.setOnAction(_ -> {
+            if (mediaPlayer == null || playingMusic == null) {
+                return;
+            }
+            mediaPlayer.seek(Duration.seconds(0));
+        });
+        musicActionsBox.getChildren().add(backBtn);
         this.playButton = new DefaultButton("", new DefaultIcon(FontAwesomeSolid.PLAY));
         playButton.setOnAction(e -> playPause());
         musicActionsBox.getChildren().add(playButton);
