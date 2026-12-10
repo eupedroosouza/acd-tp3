@@ -64,6 +64,10 @@ public class MusicService {
                 continue;
             }
 
+            if (artist == null || title == null) {
+                continue;
+            }
+
             this.loadedMusics.put(path, new LoadedMusic(path, artist, title, mp3File));
         }
 
