@@ -46,7 +46,7 @@ public class MusicService {
             try {
                 mp3File = new Mp3File(path);
             } catch (Exception ex) {
-                System.err.println("Erro ao tentar carregar a música em: " + path);
+                System.err.println("Erro ao tentar carregar a musica em: \"" + path + "\"");
                 ex.printStackTrace(System.err);
                 continue;
             }

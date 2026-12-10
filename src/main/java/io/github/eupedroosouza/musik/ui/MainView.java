@@ -30,6 +30,7 @@ import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 
 import java.io.ByteArrayInputStream;
 import java.util.prefs.BackingStoreException;
+import java.util.stream.Stream;
 
 public class MainView extends BorderPane {
 
@@ -84,7 +85,7 @@ public class MainView extends BorderPane {
         searchField.setBorder(Border.EMPTY);
         searchField.setPadding(Insets.EMPTY);
         searchField.setStyle("-fx-text-fill: white; -fx-prompt-text-fill: #888888;");
-        searchField.textProperty().addListener((observableValue, oldValue, newValue) -> {
+        searchField.textProperty().addListener((_, _, newValue) -> {
             queryMusics(newValue);
         });
         HBox.setHgrow(searchField, Priority.ALWAYS);
@@ -137,7 +138,7 @@ public class MainView extends BorderPane {
         this.musicProgressBar = new ProgressBar(0);
         musicProgressBar.setMinWidth(220);
         musicProgressBar.setStyle(
-                "-fx-accent: #ffffff; -fx-control-inner-background: #2b2b2b; -fx-text-box-border: transparent; " +
+                "-fx-accent: #ffffff; -fx-control-inner-background: #242424; -fx-text-box-border: transparent; " +
                         "-fx-shadow-highlight-color: transparent; -fx-box-border: transparent;"
         );
         musicProgressBar.setCursor(Cursor.HAND);
@@ -235,7 +236,7 @@ public class MainView extends BorderPane {
         this.mediaPlayer = new MediaPlayer(media);
         this.mediaPlayer.setVolume(1.0);
         this.mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-        this.mediaPlayer.currentTimeProperty().addListener((obs, oldTime, newTime) -> {
+        this.mediaPlayer.currentTimeProperty().addListener((_, oldTime, newTime) -> {
             long oldSeconds = (long) oldTime.toSeconds();
             long newSecond = (long) newTime.toSeconds();
 
