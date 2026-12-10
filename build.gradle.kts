@@ -3,6 +3,7 @@ plugins {
     application
     id("org.openjfx.javafxplugin") version "0.1.0"
     id("org.beryx.jlink") version "4.2.0"
+    id("org.gradlex.extra-java-module-info") version "1.8"
 
 }
 
@@ -15,12 +16,14 @@ repositories {
 }
 
 dependencies {
-
+    implementation("com.mpatric:mp3agic:0.9.1")
+    implementation("org.kordamp.ikonli:ikonli-javafx:12.4.0")
+    implementation("org.kordamp.ikonli:ikonli-fontawesome5-pack:12.4.0")
 }
 
 
 application {
-    mainClass = "io.github.eupedroosouza.musik.Main"
+    mainClass = "io.github.eupedroosouza.musik.MusikApplication"
     mainModule = "io.github.eupedroosouza.musik"
 }
 
@@ -32,7 +35,7 @@ java {
 
 javafx {
     version = "27"
-    modules = listOf("javafx.controls")
+    modules = listOf("javafx.controls", "javafx.media")
 }
 
 jlink {
@@ -44,7 +47,12 @@ jlink {
     )
     launcher {
         name = "musik"
+        noConsole = true
     }
+}
+
+extraJavaModuleInfo {
+    automaticModule("com.mpatric:mp3agic", "mp3agic")
 }
 
 tasks {
