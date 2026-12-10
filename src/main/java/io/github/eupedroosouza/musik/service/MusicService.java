@@ -79,10 +79,10 @@ public class MusicService {
     }
 
     public Collection<LoadedMusic> findMusic(String query) {
-        if (query != null) {
-
-            query = query.toLowerCase();
+        if (query == null || query.isEmpty()) {
+            return loadedMusics.values();
         }
+        query = query.toLowerCase();
         return Stream.concat(findOnTrie(artistTrie, query).stream(), findOnTrie(titleTrie, query).stream())
                 .sorted(Comparator.comparing(o -> o.artist().toLowerCase()))
                 .toList();
